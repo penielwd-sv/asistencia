@@ -1,0 +1,30 @@
+<div class="toolbar">
+  <a class="btn" href="/demeritos/nuevo">Nuevo Demérito</a>
+  <a class="btn" href="/">Volver</a>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Fecha</th>
+      <th>Hora</th>
+      <th>Sección</th>
+      <th>Estudiante</th>
+      <th>Docente</th>
+      <th>Detalles</th>
+    </tr>
+  </thead>
+  <tbody>
+  <% demeritos.forEach(d => { %>
+    <tr>
+      <td><%= d.id_demerito %></td>
+      <td><%= formatDate(d.fecha) %></td>
+      <td><%= formatTime(d.hora) %></td>
+      <td><%= d.seccion %></td>
+      <td><%= d.estudiante_nombre %> (<%= d.estudiante_id %>)</td>
+      <td><%= d.docente_nombre %></td>
+      <td><%= d.detalles %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>

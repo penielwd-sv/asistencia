@@ -1,0 +1,43 @@
+<h2>Reporte de Faltas por Estudiante</h2>
+
+<form method="get" action="/reportes/faltas-estudiante">
+
+  <label>Filtrar por sección</label>
+
+  <select name="seccion">
+    <option value="">Todas</option>
+    <option value="1GA">1GA</option>
+    <option value="1GB">1GB</option>
+    <option value="1TAC-A">1TAC-A</option>
+    <option value="1TAC-B">1TAC-B</option>
+  </select>
+
+  <button class="btn" type="submit">Filtrar</button>
+
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>NIE</th>
+      <th>Estudiante</th>
+      <th>Sección</th>
+      <th>Total Faltas</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% datos.forEach(e => { %>
+      <tr>
+        <td><%= e.NIE %></td>
+        <td><%= e.nombre %></td>
+        <td><%= e.seccion %></td>
+        <td><strong><%= e.total_faltas %></strong></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<br>
+
+<a class="btn" href="/">Volver</a>

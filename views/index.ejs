@@ -1,0 +1,69 @@
+<section class="cards">
+  <a class="card" href="/estudiantes">
+  <div class="card-header">
+    <i class="fa-solid fa-user-graduate"></i>
+    <h2>Estudiantes</h2>
+  </div>
+  <p>Gestione listado y nuevos registros.</p>
+</a>
+
+  <a class="card" href="/docentes">
+     <div class="card-header">
+      <i class="fa-solid fa-chalkboard-user card-icon"></i>
+      <h2>Docentes</h2>
+      </div>
+    <p>Gestione docentes de Sección.</p>
+  </a>
+  <% /* 
+  <a class="card" href="/demeritos">
+    <h2>Deméritos</h2>
+    <p>Registre y consulte deméritos.</p>
+  </a>
+  */ %>
+
+  <a class="card" href="/faltas">
+    <div class="card-header">
+      <i class="fa-solid fa-clipboard-list"></i>
+      <h2>Faltas</h2>
+      </div>
+    <p>Registre y consulte faltas.</p>
+  </a>
+
+<% if (user && (user.rol === 'admin' || user.rol === 'superadmin')) { %>
+  <a class="card reportes" href="/reportes/faltas-seccion">
+    <div class="card-header">
+      <i class="fa-solid fa-chart-column"></i>
+      <h2>Reportes</h2>
+    </div>
+    <p>Faltas por sección</p>
+  </a>
+<% } %>
+
+<% if (user && (user.rol === 'admin' || user.rol === 'superadmin')) { %>
+<a class="card reportes" href="/reportes/faltas-estudiante">
+  <div class="card-header">
+    <i class="fa-solid fa-chart-column"></i>
+    <h2>Faltas por Estudiante</h2>
+  </div>
+  <p>Ver estudiantes con faltas.</p>
+</a>
+<% } %>
+
+<% if (user && user.rol === 'superadmin') { %>
+  <a class="card" href="/usuarios">
+    <div class="card-header">
+      <i class="fa-solid fa-users"></i>
+      <h2>Usuarios</h2>
+      </div>
+    <p>Control total del sistema.</p>
+  </a>
+
+  <% if (user && user.rol === 'superadmin') { %>
+  <a href="/usuarios/nuevo" class="btn">➕ Crear Usuario
+      <i class="fa-solid fa-user-plus"></i>
+  <p>Creación de nuevos usuarios.</p>
+  </a>
+<% } %>
+
+<% } %>
+

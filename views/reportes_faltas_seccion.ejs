@@ -1,0 +1,20 @@
+<h2>Reporte de Faltas por Sección</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Sección</th>
+      <th>Total de Faltas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% datos.forEach(d => { %>
+      <tr>
+        <td><%= d.seccion %></td>
+        <td><%= d.total %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<a class="btn" href="/">Volver</a>

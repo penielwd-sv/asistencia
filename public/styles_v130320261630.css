@@ -1,0 +1,263 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #e5e7eb;
+  --accent: #60a5fa;
+  --muted: #9ca3af;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+header {
+  padding: 1rem 2rem;
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+}
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  margin-right: 1rem;
+  font-weight: bold;   /* 👈 esto es lo único nuevo */
+}
+
+nav a.activo {
+  text-decoration: underline;
+}
+
+nav a:hover { color: var(--accent); }
+main { padding: 2rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.card { background: var(--panel); padding: 1rem; border-radius: 8px; display: block; color: var(--text); text-decoration: none; border: 1px solid #1f2937; }
+.card:hover { border-color: var(--accent); }
+.toolbar { margin-bottom: 1rem; }
+.btn { display: inline-block; background: var(--accent); color: #0b1220; padding: 0.5rem 0.9rem; border-radius: 6px; text-decoration: none; margin-right: 0.5rem; }
+.btn:hover { opacity: 0.9; }
+.btn-danger { background: #ef4444; color: #080118; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 8px; overflow: hidden; }
+thead { background: #1f2937; }
+th, td { padding: 0.6rem 0.8rem; border-bottom: 1px solid #1f2937; text-align: left; }
+.form { max-width: 720px; background: var(--panel); padding: 1rem; border-radius: 8px; }
+.form label { display: block; margin-bottom: 0.8rem; }
+.form input, .form select, .form textarea { width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #1f2937; background: #0b1220; color: var(--text); }
+.actions { margin-top: 1rem; }
+.logo {
+  width: 100px;   /* cambia este valor si quieres */
+  height: auto; /* mantiene la proporción */
+}
+
+/* jjch */
+/* === HEADER === */
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+}
+
+.logo {
+  width: 80px;
+  height: auto;
+  margin-right: 20px; /* separa logo del texto */
+}
+
+.title-container {
+  flex: 1;
+  text-align: right;
+}
+
+.title-container h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.user-info {
+  margin-left: 20px;
+  font-size: 14px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.btn {
+  padding: 6px 12px;
+  background: #1976d2;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.btn {
+  background: #2563eb;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: white;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.buscador{
+  margin: 10px 0;
+}
+
+.buscador input{
+  padding: 8px;
+  width: 250px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-header i {
+  font-size: 35px;
+  color: #25ebdb;
+}
+
+/* JJCH
+/* Toolbar y filtro de sección */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filtro-seccion {
+  margin-left: auto; /* lo empuja a la derecha */
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.card.reportes i {
+  color: #25ebdb;
+}
+
+.contador{
+  margin: 10px 0;
+  padding: 4px 8px;
+  background: #eef2ff;
+  border-left: 4px solid #2563eb;
+  font-weight: bold;
+  color: #1e3a8a;
+  display: inline;   /* mantiene el ancho del texto */
+}
+
+#tablaEstudiantes tbody tr:nth-child(even){
+  background-color: #073664;
+}
+
+#tablaEstudiantes tbody tr:nth-child(odd){
+  background-color: #060235;
+}
+
+#tablaEstudiantes tbody tr:hover {
+  background-color: #c7520f;
+  cursor: pointer;
+}
+
+#tablaEstudiantes th{
+  background-color: #2563eb;
+  color: white;
+  padding: 8px;
+  cursor: pointer;
+}
+
+#tablaEstudiantes th{
+  background-color: #2563eb;
+  color: white;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.dashboard{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+  margin-bottom:25px;
+}
+
+.card{
+  background:rgb(52, 10, 167);
+  border-radius:10px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card h3{
+  margin-bottom:10px;
+  color:#2563eb;
+}
+
+.card p{
+  font-size: 20px;
+  font-weight:bold;
+}
+
+/* BOTONES DE ACCIONES */
+
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #1d4ed8;
+  color: #edf0f3;
+  text-decoration: none;
+  font-weight: 500;
+  margin-right: 10px;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: #472101;
+}
+
+/* botón secundario */
+
+.btn-secondary {
+  background: #16a34a;
+}
+
+.btn-secondary:hover {
+  background: #15803d;
+}

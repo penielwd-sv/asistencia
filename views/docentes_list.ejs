@@ -1,0 +1,82 @@
+<div class="toolbar">
+
+  <% if (user && (user.rol === 'admin' || user.rol === 'superadmin')) { %>
+    <a class="btn" href="/docentes/nuevo">➕ Nuevo Docente</a>
+  <% } %>
+
+  <a class="btn" href="/">⬅ Volver</a>
+
+  <% if (user && user.rol === 'superadmin') { %>
+    <form action="/docentes/eliminar-todos"
+          method="post"
+          style="display:inline;"
+          onsubmit="return confirm('⚠️ Esto eliminará TODOS los docentes. ¿Continuar?');">
+
+      <button class="btn btn-danger">
+        🗑 Eliminar TODOS
+      </button>
+
+    </form>
+  <% } %>
+
+</div>
+
+<table>
+
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Tipo</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    <% docentes.forEach(d => { %>
+
+      <tr>
+
+        <td><%= d.id_docente %></td>
+
+        <td><%= d.nombre %></td>
+
+        <td>
+          <% if (d.tipo === 'orientador') { %>
+            <span class="orientador">
+              🧭 Orientador (<%= d.seccion_orienta %>)
+            </span>
+          <% } else { %>
+            <span class="docente">
+              👨‍🏫 Docente
+            </span>
+          <% } %>
+        </td>
+
+        <td>
+
+          <% if (user && user.rol === 'superadmin') { %>
+
+            <form action="/docentes/<%= d.id_docente %>/eliminar"
+                  method="post"
+                  style="display:inline;"
+                  onsubmit="return confirm('¿Seguro que deseas eliminar este docente?');">
+
+              <button class="btn btn-danger" type="submit">
+                🗑 Eliminar
+              </button>
+
+            </form>
+
+          <% } %>
+
+        </td>
+
+      </tr>
+
+    <% }) %>
+
+  </tbody>
+
+</table>

@@ -1,0 +1,40 @@
+<form class="form" action="/demeritos" method="post">
+  <label>
+    Estudiante (NIE)
+    <select name="NIE" required>
+      <option value="">Seleccione...</option>
+      <% estudiantes.forEach(e => { %>
+        <option value="<%= e.NIE %>"><%= e.nombre %> (<%= e.NIE %>)</option>
+      <% }) %>
+    </select>
+  </label>
+  <label>
+    Docente
+    <select name="id_docente" required>
+      <option value="">Seleccione...</option>
+      <% docentes.forEach(d => { %>
+        <option value="<%= d.id_docente %>"><%= d.nombre %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>
+    Fecha
+    <input type="date" name="fecha" required value="<%= formatDate(new Date().toISOString()) %>" />
+  </label>
+  <label>
+    Hora
+    <input type="time" name="hora" required />
+  </label>
+  <label>
+    Sección
+    <input type="text" name="seccion" required value="A" />
+  </label>
+  <label>
+    Detalles
+    <textarea name="detalles" required></textarea>
+  </label>
+  <div class="actions">
+    <button class="btn" type="submit">Guardar</button>
+    <a class="btn" href="/demeritos">Cancelar</a>
+  </div>
+</form>

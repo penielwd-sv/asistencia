@@ -1,0 +1,95 @@
+<p>Rol actual: <%= user.rol %></p>
+
+
+<h2>Listado de Faltas</h2>
+
+<div class="toolbar">
+  <a class="btn" href="/faltas/nuevo">Nueva Falta</a>
+  <a class="btn" href="/">Volver</a>
+  <div class="toolbar">
+  <a href="/reportes/faltas/excel" class="btn">
+    📊 Exportar a Excel
+  </a>
+
+  <a href="/reportes/faltas/pdf" class="btn btn-secondary">
+    📄 Exportar a PDF
+  </a>
+</div>
+
+
+  <form method="get" action="/faltas" class="filtro-seccion">
+    <label>Filtrar por sección:</label>
+    <select name="seccion" onchange="this.form.submit()">
+      <option value="">Todas</option>
+      <option value="1GA" <%= seccion === '1GA' ? 'selected' : '' %>>1GA</option>
+      <option value="1GB" <%= seccion === '1GB' ? 'selected' : '' %>>1GB</option>
+      <option value="1ACA" <%= seccion === '1ACA' ? 'selected' : '' %>>1ACA</option>
+      <option value="1DSA" <%= seccion === '1DSA' ? 'selected' : '' %>>1DSA</option>
+      <option value="2GA" <%= seccion === '2GA' ? 'selected' : '' %>>2GA</option>
+      <option value="2GB" <%= seccion === '2GB' ? 'selected' : '' %>>2GB</option>
+      <option value="2ACA" <%= seccion === '2ACA' ? 'selected' : '' %>>2ACA</option>
+      <option value="2DSA" <%= seccion === '2DSA' ? 'selected' : '' %>>2DSA</option>
+      <option value="2DSB" <%= seccion === '2DSB' ? 'selected' : '' %>>2DSB</option>
+      <option value="3ACA" <%= seccion === '3ACA' ? 'selected' : '' %>>3ACA</option>
+      <option value="3DSA" <%= seccion === '3DSA' ? 'selected' : '' %>>3DSA</option>
+    </select>
+  </form>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>NIE</th>
+      <th>Estudiante</th>
+      <th>Sección</th>
+      <th>Fecha</th>
+      <th>Hora entrada</th>
+      <th>Tipo de falta</th>
+      <th>Registrado por</th>
+      <th>Observación</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  
+  <tbody>
+  <% faltas.forEach(f => { %>
+    <tr>
+      <td><%= f.NIE %></td>
+      <td><%= f.estudiante %></td>
+      <td><%= f.seccion %></td>
+      <td><%= f.fecha %></td>
+      <td><%= f.hora_entrada %></td>
+      <td><%= f.falta %></td>
+      <td>
+  👤 <strong><%= f.registrado_por || 'Sistema' %></strong>
+      </td>
+
+      <!-- Observación / Justificación -->
+      <td>
+        <% if (f.justificado_explicacion) { %>
+          <strong>Justificado:</strong><br>
+          <%= f.justificado_explicacion %>
+        <% } else { %>
+          <%= f.observacion || '-' %>
+        <% } %>
+      </td>
+
+      <!-- Acciones -->
+      <td>
+        <% if (user && user.rol === 'superadmin') { %>
+          <form
+            action="/faltas/<%= f.id_falta %>/eliminar"
+            method="post"
+            style="display:inline;"
+            onsubmit="return confirm('¿Seguro que deseas eliminar esta falta?');"
+          >
+            <button class="btn btn-danger" type="submit">Eliminar</button>
+          </form>
+        <% } %>
+      </td>
+    </tr>
+  <% }) %>
+</tbody>
+
+</table>
+

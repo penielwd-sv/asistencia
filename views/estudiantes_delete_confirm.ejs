@@ -1,0 +1,18 @@
+<div class="form">
+  <h2>Eliminar estudiante</h2>
+  <p>¿Seguro que deseas eliminar a <strong><%= estudiante.nombre %></strong> (NIE <strong><%= estudiante.NIE %></strong>)?</p>
+  <p>Se eliminarán o afectarán los siguientes registros relacionados:</p>
+  <ul>
+    <li>Deméritos: <strong><%= counts.demeritos %></strong> (cascade)</li>
+    <li>Faltas: <strong><%= counts.faltas %></strong> (cascade)</li>
+    <li>Redenciones: <strong><%= counts.redenciones %></strong> (cascade)</li>
+    <li>Méritos: <strong><%= counts.meritos %></strong> (se eliminarán primero)</li>
+    <li>Reconocimientos: <strong><%= counts.reconocimientos %></strong> (se eliminarán primero)</li>
+  </ul>
+  <form action="/estudiantes/<%= estudiante.NIE %>/eliminar" method="post">
+    <div class="actions" style="margin-top: 1rem;">
+      <button class="btn btn-danger" type="submit">Sí, eliminar</button>
+      <a class="btn" href="/estudiantes">Cancelar</a>
+    </div>
+  </form>
+</div>

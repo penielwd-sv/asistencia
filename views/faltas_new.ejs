@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nueva Falta</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <h1>Registrar Falta</h1>
+
+  <form class="form" action="/faltas" method="post">
+
+    <!-- Estudiante -->
+    <label>Estudiante</label>
+
+      <input
+        id="estudianteInput"
+        list="lista-estudiantes"
+        placeholder="Escriba NIE o nombre"
+        required
+      >
+
+      <input type="hidden" name="NIE" id="nieHidden">
+
+      <datalist id="lista-estudiantes">
+        <% estudiantes.forEach(e => { %>
+          <option
+            value="<%= e.NIE %> - <%= e.nombre %>"
+            data-nie="<%= e.NIE %>">
+            data-seccion="<%= e.seccion %>">
+          </option>
+        <% }) %>
+      </datalist>
+
+      <input type="hidden" name="hora_entrada" id="hora_entrada">
+
+    <!-- Sección (automática) -->
+    <label>
+      Sección
+      <input type="text" name="seccion" id="seccion" readonly />
+    </label>
+
+    <!-- Fecha -->
+    <label>
+      Fecha
+      <input 
+        type="date" 
+        name="fecha" 
+        required 
+        value="<%= formatDate(new Date().toISOString()) %>" 
+      />
+    </label>
+
+    <!-- Falta -->
+    <label>Falta</label>
+<select name="falta" id="tipoFalta" required onchange="toggleJustificado()">
+  <option value="">Seleccione</option>
+  <option value="Llegada tardía">Llegada tardía</option>
+  <option value="Inasistencia Injustificada">Inasistencia Injustificada</option>
+  <option value="Inasistencia Justificada">Inasistencia Justificada</option>
+</select>
+
+<div id="justificadoBox" style="display:none;">
+  <label>Justificado – Explique:</label>
+  <textarea name="justificado_explicacion" rows="3"></textarea>
+</div>
+
+
+    <!-- Observación -->
+    <label>
+      Observación
+      <textarea name="observacion"></textarea>
+    </label>
+
+    <!-- Botones -->
+    <div class="actions">
+      <button class="btn" type="submit">Guardar</button>
+      <a class="btn" href="/faltas">Cancelar</a>
+    </div>
+
+  </form>
+
+  <!-- Script para trasladar la sección -->
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const select = document.getElementById('estudianteSelect');
+  const seccionInput = document.getElementById('seccion');
+
+  select.addEventListener('change', () => {
+    const option = select.options[select.selectedIndex];
+    seccionInput.value = option.dataset.seccion || '';
+  });
+});
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const inputHora = document.getElementById('hora_entrada');
+
+    const ahora = new Date();
+    const horas = String(ahora.getHours()).padStart(2, '0');
+    const minutos = String(ahora.getMinutes()).padStart(2, '0');
+
+    inputHora.value = `${horas}:${minutos}`;
+  });
+</script>
+
+
+<script>
+  // VALIDACIÓN DEL CAMPO
+  const input = document.getElementById('estudianteInput');
+  const hidden = document.getElementById('nieHidden');
+
+  input.addEventListener('input', () => {
+    const option = [...document.querySelectorAll('#lista-estudiantes option')]
+      .find(o => o.value === input.value);
+
+    if (option) {
+      hidden.value = option.dataset.nie;
+    } else {
+      hidden.value = '';
+    }
+  });
+
+  // VALIDACIÓN AL SALIR DEL CAMPO
+  input.addEventListener('blur', () => {
+    if (!hidden.value) {
+      input.value = '';
+      alert('Seleccione un estudiante válido de la lista');
+    }
+  });
+</script>
+
+
+<script>
+function toggleJustificado() {
+  const tipo = document.getElementById('tipoFalta').value;
+  const box = document.getElementById('justificadoBox');
+
+  if (tipo === 'Inasistencia Justificada') {
+    box.style.display = 'block';
+  } else {
+    box.style.display = 'none';
+  }
+}
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const inputHora = document.getElementById('hora_entrada');
+
+  const ahora = new Date();
+  const horas = String(ahora.getHours()).padStart(2, '0');
+  const minutos = String(ahora.getMinutes()).padStart(2, '0');
+
+  inputHora.value = `${horas}:${minutos}`;
+});
+</script>
+
+</body>
+</html>

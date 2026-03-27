@@ -1,0 +1,19 @@
+<h2>Iniciar sesión</h2>
+
+<% if (error) { %>
+  <p style="color:red;"><%= error %></p>
+<% } %>
+
+<form method="post" action="/login">
+  <label>
+    Usuario
+    <input type="text" name="usuario" required />
+  </label>
+
+  <label>
+    Contraseña
+    <input type="password" name="clave" required />
+  </label>
+
+  <button class="btn" type="submit">Ingresar</button>
+</form>

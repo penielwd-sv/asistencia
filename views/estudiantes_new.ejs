@@ -1,0 +1,34 @@
+<form class="form" action="/estudiantes" method="post" enctype="multipart/form-data">
+  <label>
+    NIE
+    <input type="number" name="NIE" required />
+  </label>
+  <label>
+    Nombre
+    <input type="text" name="nombre" required />
+  </label>
+  <label>
+    Sección
+    <input type="text" name="seccion" required value="A" />
+  </label>
+  <label>
+    Fotografía
+    <input type="file" name="fotografia" accept="image/*" />
+  </label>
+  <label>
+    Responsable
+    <input type="text" name="responsable" />
+  </label>
+  <label>
+    Teléfono Responsable
+    <input type="text" name="telefonoresponsable" />
+  </label>
+  <label>
+    Orientador
+    <input type="text" name="orientador" />
+  </label>
+  <div class="actions">
+    <button class="btn" type="submit">Guardar</button>
+    <a class="btn" href="/estudiantes">Cancelar</a>
+  </div>
+</form>

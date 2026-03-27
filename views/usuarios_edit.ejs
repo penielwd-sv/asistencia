@@ -1,0 +1,29 @@
+<h2>Editar Usuario</h2>
+
+<% if (error) { %>
+  <p style="color:red;"><%= error %></p>
+<% } %>
+
+<form method="post" action="/usuarios/<%= usuario.id %>/editar">
+
+  <label>Usuario</label><br>
+  <input type="text" name="usuario" value="<%= usuario.usuario %>" required>
+
+  <br><br>
+
+  <label>Rol</label><br>
+  <select name="rol" required>
+    <option value="admin" <%= usuario.rol === 'admin' ? 'selected' : '' %>>Admin</option>
+    <option value="docente" <%= usuario.rol === 'docente' ? 'selected' : '' %>>Docente</option>
+  </select>
+
+  <br><br>
+
+  <label>Nueva contraseña (opcional)</label><br>
+  <input type="password" name="clave">
+
+  <br><br>
+
+  <button type="submit">Guardar cambios</button>
+  <a href="/usuarios">Cancelar</a>
+</form>

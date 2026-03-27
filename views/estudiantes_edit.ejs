@@ -1,0 +1,45 @@
+<h2>Editar Estudiante</h2>
+
+<form action="/estudiantes/<%= estudiante.NIE %>/editar"
+      method="post">
+
+  <label>NIE</label>
+  <input type="text"
+         value="<%= estudiante.NIE %>"
+         disabled>
+
+  <label>Nombre</label>
+  <input type="text"
+         name="nombre"
+         value="<%= estudiante.nombre || '' %>"
+         required>
+
+  <label>Sección</label>
+  <select name="seccion" required>
+    <option value="A" <%= estudiante.seccion === 'A' ? 'selected' : '' %>>A</option>
+    <option value="B" <%= estudiante.seccion === 'B' ? 'selected' : '' %>>B</option>
+    <option value="C" <%= estudiante.seccion === 'C' ? 'selected' : '' %>>C</option>
+    <option value="D" <%= estudiante.seccion === 'D' ? 'selected' : '' %>>D</option>
+  </select>
+
+  <label>Responsable</label>
+  <input type="text"
+         name="responsable"
+         value="<%= estudiante.responsable || '' %>">
+
+  <label>Teléfono Responsable</label>
+  <input type="text"
+         name="telefonoresponsable"
+         value="<%= estudiante.telefonoresponsable || '' %>">
+
+  <label>Orientador</label>
+  <input type="text"
+         name="orientador"
+         value="<%= estudiante.orientador || '' %>">
+
+  <br><br>
+
+  <button type="submit" class="btn">Guardar cambios</button>
+  <a href="/estudiantes" class="btn">Cancelar</a>
+
+</form>

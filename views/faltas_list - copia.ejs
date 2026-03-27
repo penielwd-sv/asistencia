@@ -1,0 +1,28 @@
+<div class="toolbar">
+  <a class="btn" href="/faltas/nuevo">Nueva Falta</a>
+  <a class="btn" href="/">Volver</a>
+  </div>
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Fecha</th>
+      <th>Hora entrada</th>
+      <th>Estudiante</th>
+      <th>Falta</th>
+      <th>Observación</th>
+    </tr>
+  </thead>
+  <tbody>
+  <% faltas.forEach(f => { %>
+    <tr>
+      <td><%= f.id_falta %></td>
+      <td><%= formatDate(f.fecha) %></td>
+      <td><%= formatTime(f.hora_entrada) %></td>
+      <td><%= f.estudiante_nombre %> (<%= f.estudiante_id %>)</td>
+      <td><%= f.falta %></td>
+      <td><%= f.observacion || '' %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>

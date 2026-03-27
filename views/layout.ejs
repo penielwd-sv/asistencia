@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= typeof title !== 'undefined' ? title : 'Sistema de inasistencias y llegadas tardias' %></title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+ <header class="header">
+  <div class="header-content">
+    <img src="/img/logo.png" alt="Logo de la institución" class="logo" />
+
+    <div class="title-container">
+      <h1>Sistema de inasistencias y llegadas tardias</h1>
+    </div>
+
+    <% if (user) { %>
+      <div class="user-info">
+        👤 <strong><%= user.usuario %></strong> (<%= user.rol %>) |
+        <a href="/logout" onclick="return confirm('¿Cerrar sesión?');">
+          Cerrar sesión
+        </a>
+      </div>
+    <% } %>
+  </div>
+
+
+    <nav>
+      <a href="/">Inicio</a>
+      <a href="/estudiantes">Estudiantes</a>
+      <a href="/docentes">Docentes</a>
+      <a href="/faltas">Faltas</a>
+    </nav>
+    
+     
+
+  </header>
+
+    <main>
+      <%- body %>
+    </main>
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+
+  </body>
+  <footer>
+    <p><b><i>© <%= new Date().getFullYear() %> Cod 11092 Instituto Nacional del Puerto de La Libertad</i></b></p>
+    <p><b><i>Proyecto de Servicio Social - ESIT 2025-2026</i></b></p>
+  </footer>
+</html>

@@ -1,0 +1,178 @@
+<div class="toolbar">
+
+  <% if (user && (user.rol === 'admin' || user.rol === 'superadmin')) { %>
+
+    <a class="btn" href="/estudiantes/nuevo">Nuevo Estudiante</a>
+    <a class="btn" href="/estudiantes/importar">Importar (.txt/.csv)</a>
+
+  <% } %>
+
+  <a class="btn" href="/">Volver</a>
+
+  <form method="get" action="/estudiantes" class="filtro-seccion">
+    <label>Filtrar por sección:</label>
+
+    <select name="seccion" onchange="this.form.submit()">
+      <option value="">Todas</option>
+
+      <option value="1GA" <%= seccion === '1GA' ? 'selected' : '' %>>1GA</option>
+      <option value="1GB" <%= seccion === '1GB' ? 'selected' : '' %>>1GB</option>
+      <option value="1ACA" <%= seccion === '1ACA' ? 'selected' : '' %>>1ACA</option>
+      <option value="1DSA" <%= seccion === '1DSA' ? 'selected' : '' %>>1DSA</option>
+      <option value="2GA" <%= seccion === '2GA' ? 'selected' : '' %>>2GA</option>
+      <option value="2GB" <%= seccion === '2GB' ? 'selected' : '' %>>2GB</option>
+      <option value="2ACA" <%= seccion === '2ACA' ? 'selected' : '' %>>2ACA</option>
+      <option value="2DSA" <%= seccion === '2DSA' ? 'selected' : '' %>>2DSA</option>
+      <option value="2DSB" <%= seccion === '2DSB' ? 'selected' : '' %>>2DSB</option>
+      <option value="3ACA" <%= seccion === '3ACA' ? 'selected' : '' %>>3ACA</option>
+      <option value="3DSA" <%= seccion === '3DSA' ? 'selected' : '' %>>3DSA</option>
+    </select>
+
+  </form>
+
+</div>
+
+
+<div class="buscador">
+  <input 
+    type="text"
+    id="buscarEstudiante"
+    placeholder="🔎 Buscar estudiante..."
+  >
+</div>
+
+<div class="contador">
+  Mostrando <span id="totalEstudiantes"></span> estudiantes
+</div>
+
+
+<table id="tablaEstudiantes">
+
+  <thead>
+    <tr>
+      <th onclick="ordenarTabla(0)">NIE ⬍</th>
+      <th onclick="ordenarTabla(1)">Nombre ⬍</th>
+      <th onclick="ordenarTabla(2)">Sección ⬍</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+  <% estudiantes.forEach(e => { %>
+
+    <tr>
+      <td><%= e.NIE %></td>
+      <td><%= e.nombre %></td>
+      <td><%= e.seccion %></td>
+
+      <td>
+
+        <% if (user && user.rol === 'superadmin') { %>
+
+        <form action="/estudiantes/<%= e.NIE %>/eliminar"
+              method="post"
+              style="display:inline">
+
+          <button class="btn danger"
+                  onclick="return confirm('¿Eliminar estudiante?')">
+            Eliminar
+          </button>
+
+        </form>
+
+        <% } %>
+
+      </td>
+
+    </tr>
+
+  <% }) %>
+
+  </tbody>
+
+</table>
+
+
+<% if (user && user.rol === 'superadmin') { %>
+
+<form action="/estudiantes/eliminar-todos"
+      method="post"
+      onsubmit="return confirm('⚠️ Esto eliminará TODOS los estudiantes')">
+
+  <button class="btn danger">
+    🗑 Eliminar TODOS
+  </button>
+
+</form>
+
+<% } %>
+
+
+<script>
+
+// BUSCADOR + CONTADOR
+
+const buscador = document.getElementById("buscarEstudiante");
+const filas = document.querySelectorAll("#tablaEstudiantes tbody tr");
+const contador = document.getElementById("totalEstudiantes");
+
+function actualizarContador(){
+  let visibles = 0;
+
+  filas.forEach(function(fila){
+    if(fila.style.display !== "none"){
+      visibles++;
+    }
+  });
+
+  contador.textContent = visibles;
+}
+
+actualizarContador();
+
+buscador.addEventListener("keyup", function(){
+
+  const filtro = this.value.toLowerCase();
+
+  filas.forEach(function(fila){
+
+    const texto = fila.innerText.toLowerCase();
+
+    if(texto.includes(filtro)){
+      fila.style.display = "";
+    }else{
+      fila.style.display = "none";
+    }
+
+  });
+
+  actualizarContador();
+
+});
+
+
+// ORDENAR COLUMNAS
+
+function ordenarTabla(columna){
+
+  let tabla = document.getElementById("tablaEstudiantes");
+  let filas = Array.from(tabla.rows).slice(1);
+  let asc = tabla.getAttribute("data-sort") !== "asc";
+
+  filas.sort(function(a,b){
+
+    let A = a.cells[columna].innerText.toLowerCase();
+    let B = b.cells[columna].innerText.toLowerCase();
+
+    return asc ? A.localeCompare(B) : B.localeCompare(A);
+
+  });
+
+  filas.forEach(fila => tabla.tBodies[0].appendChild(fila));
+
+  tabla.setAttribute("data-sort", asc ? "asc" : "desc");
+
+}
+
+</script>

@@ -1,0 +1,47 @@
+<form action="/docentes" method="post" class="form">
+
+  <label>Nombre:</label>
+  <input type="text" name="nombre" required>
+
+  <label>Tipo de docente:</label>
+  <select name="tipo" id="tipoDocente" onchange="mostrarSeccion()">
+    <option value="docente">Docente</option>
+    <option value="orientador">Docente - Orientador</option>
+  </select>
+
+  <div id="seccionContainer" style="display:none;">
+    <label>Sección que orienta:</label>
+    <select name="seccion_orienta">
+      <option value="">Seleccione</option>
+      <option>1ACA</option>
+      <option>1DSA</option>
+      <option>1GA</option>
+      <option>1GB</option>
+      <option>2ACA</option>
+      <option>2DSA</option>
+      <option>2DSB</option>
+      <option>2GA</option>
+      <option>2GB</option>
+      <option>3ACA</option>
+      <option>3DSA</option>
+    </select>
+  </div>
+
+  <div class="actions">
+    <button class="btn">Guardar</button>
+  </div>
+
+</form>
+
+<script>
+function mostrarSeccion(){
+  const tipo = document.getElementById("tipoDocente").value;
+  const cont = document.getElementById("seccionContainer");
+
+  if(tipo === "orientador"){
+    cont.style.display = "block";
+  } else {
+    cont.style.display = "none";
+  }
+}
+</script>

@@ -1,0 +1,26 @@
+<div class="form">
+  <h2>Resultado de importación</h2>
+  <p>Insertados correctamente: <strong><%= successCount %></strong></p>
+  <p>Con errores: <strong><%= errorCount %></strong></p>
+  <% if (errors && errors.length) { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Línea</th>
+          <th>Error</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% errors.forEach(e => { %>
+          <tr>
+            <td><%= e.line %></td>
+            <td><%= e.message %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+  <div class="actions" style="margin-top: 1rem;">
+    <a class="btn" href="/estudiantes">Volver a Estudiantes</a>
+  </div>
+</div>

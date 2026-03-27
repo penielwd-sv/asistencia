@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard de Asistencia</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #081222;
+      margin: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: rgb(4, 1, 8);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+<h2>📊 Dashboard de Asistencias y Faltas</h2>
+
+<div class="grid">
+  <div class="card">
+    <h3>Faltas por tipo</h3>
+    <canvas id="faltasTipo"></canvas>
+  </div>
+
+  <div class="card">
+    <h3>Faltas por sección</h3>
+    <canvas id="faltasSeccion"></canvas>
+  </div>
+
+  <div class="card">
+    <h3>Faltas por mes</h3>
+    <canvas id="faltasMes"></canvas>
+  </div>
+</div>
+
+<script>
+  const porTipo = <%= JSON.stringify(porTipo) %>;
+  const porSeccion = <%= JSON.stringify(porSeccion) %>;
+  const porMes = <%= JSON.stringify(porMes) %>;
+
+  new Chart(document.getElementById('faltasTipo'), {
+    type: 'pie',
+    data: {
+      labels: porTipo.map(d => d.falta),
+      datasets: [{
+        data: porTipo.map(d => d.total)
+      }]
+    }
+  });
+
+  new Chart(document.getElementById('faltasSeccion'), {
+    type: 'bar',
+    data: {
+      labels: porSeccion.map(d => d.seccion),
+      datasets: [{
+        data: porSeccion.map(d => d.total)
+      }]
+    }
+  });
+
+  new Chart(document.getElementById('faltasMes'), {
+    type: 'line',
+    data: {
+      labels: porMes.map(d => d.mes),
+      datasets: [{
+        data: porMes.map(d => d.total),
+        fill: false
+      }]
+    }
+  });
+</script>
+
+</body>
+</html>

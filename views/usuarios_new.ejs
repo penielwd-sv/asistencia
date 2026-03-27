@@ -1,0 +1,70 @@
+<h2>Crear usuario</h2>
+
+<% if (typeof error !== 'undefined' && error) { %>
+  <p style="color:red;"><%= error %></p>
+<% } %>
+
+<form action="/usuarios/nuevo" method="post">
+
+  <!-- 👤 DOCENTE -->
+  <div>
+    <label>Docente:</label><br>
+    <select name="id_docente" id="docenteSelect" onchange="autocompletarUsuario()">
+      <option value="">Seleccione docente</option>
+
+      <% docentes.forEach(d => { %>
+        <option value="<%= d.id_docente %>" data-nombre="<%= d.nombre %>">
+          <%= d.nombre %>
+        </option>
+      <% }) %>
+
+    </select>
+  </div>
+
+  <!-- 👤 USUARIO -->
+  <div>
+    <label>Usuario:</label><br>
+    <input type="text" name="usuario" id="usuarioInput" required>
+  </div>
+
+  <!-- 🔒 PASSWORD -->
+  <div>
+    <label>Contraseña:</label><br>
+    <input type="password" name="clave" required>
+  </div>
+
+  <!-- 🎭 ROL -->
+  <div>
+    <label>Rol:</label><br>
+    <select name="rol" required>
+      <option value="">Seleccione</option>
+      <option value="docente">Docente</option>
+      <option value="admin">Administrador</option>
+    </select>
+  </div>
+
+  <div style="margin-top:10px;">
+    <button type="submit">Crear usuario</button>
+    <a href="/usuarios">Cancelar</a>
+  </div>
+
+</form>
+
+<script>
+function autocompletarUsuario(){
+  const select = document.getElementById("docenteSelect");
+  const input = document.getElementById("usuarioInput");
+
+  const selected = select.options[select.selectedIndex];
+  const nombre = selected.getAttribute("data-nombre");
+
+  if(nombre){
+    // convierte "Juan Pérez" → "juan.perez"
+    input.value = nombre
+      .toLowerCase()
+      .replace(/\s+/g, '.')
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+}
+</script>
+

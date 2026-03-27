@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Usuarios</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<h1>Gestión de Usuarios</h1>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Usuario</th>
+    <th>Rol</th>
+    <th>Acción</th>
+  </tr>
+
+  <% usuarios.forEach(u => { %>
+<tr>
+  <td><%= u.usuario %></td>
+  <td><%= u.rol %></td>
+  <td>
+
+    <% if (user && user.rol === 'superadmin' && u.usuario !== user.usuario) { %>
+
+      <form action="/usuarios/eliminar/<%= u.id %>" method="post" style="display:inline;">
+        <button class="btn danger" onclick="return confirm('¿Eliminar este usuario?')">
+          🗑 Eliminar
+        </button>
+      </form>
+
+    <% } else { %>
+      —
+    <% } %>
+
+    <% if (user && user.rol === 'superadmin') { %>
+      <a href="/usuarios/<%= u.id %>/editar" class="btn">Editar</a>
+    <% } %>
+
+  </td>
+</tr>
+<% }) %>
+
+</table>
+
+<br>
+<a class="btn" href="/">⬅ Volver👈</a>
+
+</body>
+</html>

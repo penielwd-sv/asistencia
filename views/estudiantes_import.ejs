@@ -1,0 +1,13 @@
+<form class="form" action="/estudiantes/importar" method="post" enctype="multipart/form-data">
+  <p>Sube un archivo .txt o .csv con el siguiente formato por línea:</p>
+  <pre>NIE,nombre,seccion,responsable,telefonoresponsable,orientador</pre>
+  <p>También se acepta delimitador ";" y una primera línea de encabezado.</p>
+  <label>
+    Archivo
+    <input type="file" name="archivo" accept=".txt,.csv" required />
+  </label>
+  <div class="actions">
+    <button class="btn" type="submit">Importar</button>
+    <a class="btn" href="/estudiantes">Cancelar</a>
+  </div>
+</form>
